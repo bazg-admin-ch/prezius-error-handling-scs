@@ -1,0 +1,45 @@
+jeap:
+  errorhandling:
+    frontend:
+      applicationUrl: http://localhost:8088/error-handling
+      logoutRedirectUri: http://localhost:4199/
+      mockPams: true
+      pamsEnvironment: REF
+    resend:
+      default-resending-strategy:
+        max-retries: 10
+        exponential-backoff-enabled: true
+        exponential-backoff-factor: 3
+        delay: PT0.1S
+      scheduler:
+        cron-expression: "*/1 * * * * *"
+  security:
+    oauth2:
+      resourceserver:
+        authorization-server:
+          issuer: http://localhost:8181
+          jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+  messaging:
+    kafka:
+      systemName: prezius
+      serviceName: ${spring.application.name}
+      bootstrapServers: "http://localhost:9092"
+      schemaRegistryUrl: "http://localhost:7781"
+      username: user
+      password: user-secret
+      securityProtocol: SASL_PLAINTEXT
+      set-compatibility-mode-none: true
+
+server:
+  port: 8088
+
+spring:
+  datasource:
+    username: prezius
+    password: secret
+    url: "jdbc:postgresql://localhost:5440/prezius_error_db"
+  flyway:
+    locations: classpath:db/migration
+logging:
+  level:
+    ch.admin: debug

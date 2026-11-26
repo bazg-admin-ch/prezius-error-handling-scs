@@ -1,0 +1,2 @@
+ch.admin.bazg.prezius.errorhandling.CompositeResendingStrategy
+ch.admin.bazg.prezius.errorhandling.RegistrationDocumentMissingImageErrorResendingStrategy

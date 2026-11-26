@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: prezius-error-handling-scs
+  jpa:
+    properties:
+      hibernate.default_schema: data
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      pool-name: "hikari-cp-${spring.application.name}"
+      schema: ${spring.jpa.properties.hibernate.default_schema}
+  flyway:
+    # Flyway automatically creates the default schema if it doesn't exist
+    default-schema: ${spring.jpa.properties.hibernate.default_schema}
+
+server:
+  servlet:
+    context-path: /error-handling
+  port: 8080
+
+jeap:
+  errorhandling:
+    # Define the topic where to look for errors. This must be configured in all
+    # event consumer as jeap.messaging.kafka.errorTopicName
+    topic: prezius-messageprocessing-failed
+    deadLetterTopicName: prezius-messageprocessing-deadletter
+    resend:
+      default-resending-strategy:
+        max-retries: 10
+        exponential-backoff-enabled: true
+        exponential-backoff-factor: 3
+        delay: PT0.1S
+      scheduler:
+        cron-expression: "*/5 * * * * *"
+    # Define the global frontend properties
+    frontend:
+      clientId: prezius-error-handling-ui
+      silentRenew: true
+      systemName: prezius
+      autoLogin: true
+      renewUserInfoAfterTokenRenew: true
+      ticketingSystemUrl: https://jira.example.com/browse/{ticketNumber}
+    #Currently there is no integration of manual task service
+    task-management:
+      service:
+        enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        system-name: prezius
+
+
+# TLS enabled only for AWS
+jeap.web.tls.enabled: false

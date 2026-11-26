@@ -1,0 +1,20 @@
+### IntelliJ IDEA ###
+*.iws
+*.iml
+*.ipr
+.idea/*
+!.idea/runConfigurations/
+!.idea/codeStyles
+!.idea/codeStyles/*.xml
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.versionsBackup
+
+# VS-Code
+.vscode
+.classpath
+.factorypath
+.project
+.settings/

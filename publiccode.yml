@@ -1,0 +1,38 @@
+publiccodeYmlVersion: 0.4.0
+name: prezius-error-handling-scs
+url: https://github.com/bazg-admin-ch/prezius-error-handling-scs
+softwareVersion: "0.4.0"
+platforms:
+  - web
+categories:
+  - it-service-management
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: Central handling and retry of failed message processing in the Prezius system.
+    longDescription: >-
+      Prezius Error Handling configures the jEAP Error Handling Service for the Prezius
+      system. It receives message-processing failure events from connected services and
+      supports investigation, retries and manual resolution through the jEAP service's
+      interface. The configuration defines the error and dead-letter topics, scheduled
+      resubmission and retry backoff. This repository supplies the Prezius-specific
+      application configuration and packaging around the reusable jEAP service.
+    features:
+      - Collect message-processing failures from connected services
+      - Resubmit failed messages using scheduled retries and backoff
+      - Support investigation and manual resolution of processing errors
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+  repoOwner: Bundesamt für Zoll und Grenzsicherheit BAZG
+maintenance:
+  type: internal
+  contacts:
+    - name: ALVA
+      email: alva@bazg.admin.ch
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - de
+releaseDate: "2026-11-24"
