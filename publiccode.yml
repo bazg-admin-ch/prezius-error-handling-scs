@@ -1,7 +1,7 @@
 publiccodeYmlVersion: 0.4.0
 name: prezius-error-handling-scs
 url: https://github.com/bazg-admin-ch/prezius-error-handling-scs
-softwareVersion: "0.4.0"
+softwareVersion: "0.4.1"
 platforms:
   - web
 categories:
@@ -35,4 +35,4 @@ localisation:
   localisationReady: false
   availableLanguages:
     - de
-releaseDate: "2026-11-24"
+releaseDate: "2026-11-25"

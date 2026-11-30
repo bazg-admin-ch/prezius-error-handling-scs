@@ -14,6 +14,10 @@ Use Java 25 and Maven. Run `mvn verify` from the repository root to build and te
 
 Builds require access to the configured artifact repositories. Configure PostgreSQL, Kafka, authentication and the service environment before starting the executable JAR. The configuration under `src/main/resources` defines the Prezius-specific integration. The published source does not include a complete deployment environment.
 
+## Contributions
+
+This repository is published for transparency. We do not accept contributions from the public. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
